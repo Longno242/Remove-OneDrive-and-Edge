@@ -1,118 +1,85 @@
-# Disable OneDrive Auto Sync (PowerShell)
-=====================================
+# Remove OneDrive and Edge for Windows
 
-A simple PowerShell script that stops OneDrive from automatically hijacking
-your files and restores your Desktop, Documents, and Pictures folders back
-to local storage.
+**Windows Declutter** - a modern GUI to wipe OneDrive and uninstall Microsoft Edge on Windows 10/11.
 
-This is especially useful for:
-- Developers
-- Modders
-- Gamers
-- Power users
-- Anyone tired of OneDrive breaking builds or filling cloud storage
+- **Wipe OneDrive** - restore Desktop, Documents, Pictures locally, uninstall OneDrive, delete leftover OneDrive files
+- **Remove Microsoft Edge** - uninstall the browser and block Edge Update from bringing it back
+- Run **one** of them, or **both**
 
+![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?logo=windows&logoColor=white)
+![PowerShell](https://img.shields.io/badge/PowerShell-5.1+-5391FE?logo=powershell&logoColor=white)
 
-THE PROBLEM
------------
+---
 
-On Windows 10 and Windows 11, OneDrive automatically backs up:
-- Desktop
-- Documents
-- Pictures
+## Quick start
 
-This causes:
-- Files being saved to OneDrive without consent
-- Broken paths for scripts, mods, and builds
-- Sync conflicts and file locks
-- Slower performance and storage issues
+1. Download / clone this repo
+2. Double-click **`Run-Declutter.bat`** (asks for Administrator)
+3. Tick what you want → **Run selected**
+4. Reboot when finished
 
+Or from an elevated PowerShell:
 
-WHAT THIS SCRIPT DOES
----------------------
+```powershell
+Set-ExecutionPolicy -Scope Process Bypass
+.\WindowsDeclutter.ps1
+```
 
-- Stops OneDrive
-- Disables OneDrive from starting on boot
-- Restores Desktop, Documents, and Pictures to:
-  C:\Users\YourName\
-- Moves files out of OneDrive safely
-- Does NOT delete any files
+---
 
+## What each option does
 
-WHAT THIS SCRIPT DOES NOT DO
-----------------------------
+### Wipe OneDrive
 
-- Does NOT delete OneDrive from your system
-- Does NOT remove your Microsoft account
-- Does NOT touch unrelated files
+- Stops OneDrive processes and uninstalls the app
+- Recovers Desktop / Documents / Pictures / Music / Videos / Downloads into `%USERPROFILE%\…` first
+- Then **permanently deletes** every OneDrive folder and leftover data on the PC
+- Blocks file sync / Known Folder Move via policy
+- Hides OneDrive from Explorer and removes scheduled tasks
+- Restarts Explorer so local paths apply
 
-(Full OneDrive removal can be added later if needed.)
+Your personal Desktop/Documents/Pictures content is moved local first — the OneDrive cloud folder itself is wiped.
 
+### Remove Microsoft Edge
 
-REQUIREMENTS
-------------
+- Force-uninstalls Edge via its own `setup.exe`
+- Disables Edge Update services & scheduled tasks
+- Removes desktop / Start / taskbar shortcuts
+- Policy-blocks Edge from being reinstalled
+- Cleans leftover Edge folders when possible
+
+**Keeps WebView2** — many apps depend on it.
+
+> On some Windows 11 builds Microsoft re-provisions Edge after major feature updates. Re-run this tool if it comes back.
+
+---
+
+## Requirements
 
 - Windows 10 or Windows 11
-- PowerShell
 - Administrator privileges
+- PowerShell 5.1+
 
+---
 
-HOW TO USE
-----------
+## Files
 
-1. Download or clone this repository
-2. Right-click PowerShell
-3. Choose "Run as Administrator"
-4. Run the script:
+| File | Purpose |
+|------|---------|
+| `Run-Declutter.bat` | Double-click launcher (elevates) |
+| `WindowsDeclutter.ps1` | Modern GUI + cleanup logic |
+| `Disable-OneDrive.ps1` | Legacy alias → opens the GUI |
 
-   .\Disable-OneDrive.ps1
+---
 
-5. Restart your PC (recommended)
+## Safety
 
+- OneDrive path: non-destructive file moves; registry uses official shell-folder keys
+- Edge path: uses Microsoft’s uninstall flags; WebView2 left alone
+- Always review the activity log in the GUI before rebooting
 
-AFTER RUNNING
--------------
+---
 
-Your folders will now be located at:
+## License
 
-C:\Users\YourName\Desktop
-C:\Users\YourName\Documents
-C:\Users\YourName\Pictures
-
-Instead of:
-
-C:\Users\YourName\OneDrive\Desktop
-C:\Users\YourName\OneDrive\Documents
-C:\Users\YourName\OneDrive\Pictures
-
-
-SAFETY
-------
-
-- Non-destructive
-- Fully reversible
-- Uses official Windows registry paths
-- No third-party tools
-
-
-WHY THIS EXISTS
----------------
-
-OneDrive is useful for some people, but forced folder redirection is not.
-
-This script gives you control back.
-
-
-LICENSE
--------
-
-MIT License
-
-Free to use, modify, and share.
-
-
-CONTRIBUTING
-------------
-
-Pull requests and improvements are welcome.
-Feel free to fork and adapt this into your own PC optimization tools.
+MIT — free to use, modify, and share.
